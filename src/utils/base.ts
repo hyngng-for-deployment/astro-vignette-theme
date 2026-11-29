@@ -8,10 +8,11 @@ const rawBase =
 
 export const BASE_PATH = rawBase === '/' ? '' : rawBase.replace(/\/$/, '');
 
-/** Prefix a root-relative path with the configured Astro `base` (no-op when `base` is `'/'`). */
-export function withBase(path: string): string {
-  if (!path) return BASE_PATH || '/';
+/** Prefix a root-relative path with `basePrefix` (defaults to the configured Astro `base`). */
+export function withBase(path: string, basePrefix: string = BASE_PATH): string {
+  const prefix = basePrefix === '/' ? '' : basePrefix.replace(/\/$/, '');
+  if (!path) return prefix || '/';
   if (!path.startsWith('/') || path.startsWith('//')) return path;
-  if (BASE_PATH && (path === BASE_PATH || path.startsWith(`${BASE_PATH}/`))) return path;
-  return `${BASE_PATH}${path}`;
+  if (prefix && (path === prefix || path.startsWith(`${prefix}/`))) return path;
+  return `${prefix}${path}`;
 }

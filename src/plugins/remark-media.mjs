@@ -1,15 +1,10 @@
 import { visit } from 'unist-util-visit';
+import { withBase } from '../utils/base';
 import { resolveCdnPath } from '../utils/cdn';
 
 function getMimeType(src, mimeMap, fallback) {
   const ext = src.split('?')[0].split('.').pop().toLowerCase();
   return mimeMap[ext] || fallback;
-}
-
-function applyBasePrefix(url, basePrefix) {
-  if (!basePrefix || !url.startsWith('/') || url.startsWith('//')) return url;
-  if (url === basePrefix || url.startsWith(`${basePrefix}/`)) return url;
-  return `${basePrefix}${url}`;
 }
 
 function createMediaDirective(name, className, mimeMap, fallback) {
@@ -24,7 +19,7 @@ function createMediaDirective(name, className, mimeMap, fallback) {
         return;
       }
 
-      const url = applyBasePrefix(resolveCdnPath(src), basePrefix);
+      const url = withBase(resolveCdnPath(src), basePrefix);
       const mimeType = type || getMimeType(src, mimeMap, fallback);
 
       const data = node.data || (node.data = {});
