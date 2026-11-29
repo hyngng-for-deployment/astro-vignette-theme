@@ -6,6 +6,7 @@ import { SITE, getLocaleEntry } from "../settings/site.settings";
 import { normalizeTwitterHandle } from "../settings/personas.settings";
 import { buildBreadcrumbJsonLd, serializeJsonLd, type BreadcrumbItem } from "../utils/jsonLd";
 import { usePageContext } from "../utils/pageContext";
+import { withBase } from "../utils/base";
 
 import "../styles/global.css";
 interface Props {
@@ -23,7 +24,7 @@ const { lang, siteMeta } = usePageContext(Astro, { lang: propLang });
 const pageTitle = title || siteMeta.title;
 const siteMetaDescription = description || siteMeta.description;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.url.origin).toString();
-const defaultOgImageUrl = new URL(SITE.ogImage, Astro.url.origin).toString();
+const defaultOgImageUrl = new URL(withBase(SITE.ogImage), Astro.url.origin).toString();
 const breadcrumbJsonLdString = breadcrumbItems.length > 0
   ? serializeJsonLd(buildBreadcrumbJsonLd(breadcrumbItems))
   : undefined;

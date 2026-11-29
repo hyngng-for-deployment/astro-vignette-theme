@@ -3,6 +3,7 @@ import { getSiteMeta } from "../utils/pageContext";
 import Button from "./Button.astro";
 import { getLocale, availableLocales, defaultLocale } from "../locales";
 import { localePath } from "../utils/posts";
+import { withBase } from "../utils/base";
 
 interface Props {
   personaId?: string;
@@ -20,14 +21,16 @@ const localeSegments = Object.fromEntries(
   availableLocales.map((l) => [l.code, localePath(l.code).slice(1)]),
 );
 
-const homeUrl = currentCode === defaultLocale ? "/" : `/${currentSegment}/`;
-const rssUrl = personaId
-  ? currentCode === defaultLocale
-    ? `/${personaId}/rss.xml`
-    : `/${currentSegment}/${personaId}/rss.xml`
-  : currentCode === defaultLocale
-    ? "/rss.xml"
-    : `/${currentSegment}/rss.xml`;
+const homeUrl = withBase(currentCode === defaultLocale ? "/" : `/${currentSegment}/`);
+const rssUrl = withBase(
+  personaId
+    ? currentCode === defaultLocale
+      ? `/${personaId}/rss.xml`
+      : `/${currentSegment}/${personaId}/rss.xml`
+    : currentCode === defaultLocale
+      ? "/rss.xml"
+      : `/${currentSegment}/rss.xml`,
+);
 ---
 
 <div class="frame-border" aria-hidden="true">
@@ -465,6 +468,8 @@ const rssUrl = personaId
 </style>
 
 <script>
+  import { BASE_PATH, withBase } from "../utils/base";
+
   let frameAbortController: AbortController | undefined;
 
   function initFrame() {
@@ -489,7 +494,12 @@ const rssUrl = personaId
         langList!.dataset.localeSegments || "{}",
       );
       const targetSegment = localeSegments[langCode] || "";
-      const pathSegments = window.location.pathname
+      const rawPathname = window.location.pathname;
+      const pathname =
+        BASE_PATH && (rawPathname === BASE_PATH || rawPathname.startsWith(`${BASE_PATH}/`))
+          ? rawPathname.slice(BASE_PATH.length) || "/"
+          : rawPathname;
+      const pathSegments = pathname
         .split("/")
         .filter(Boolean);
 
@@ -504,10 +514,10 @@ const rssUrl = personaId
       // Preserve the trailing slash so the navigation matches the canonical
       // directory URL instead of relying on a server redirect.
       const trailingSlash =
-        pathSegments.length > 0 && window.location.pathname.endsWith("/")
+        pathSegments.length > 0 && pathname.endsWith("/")
           ? "/"
           : "";
-      return `/${pathSegments.join("/")}${trailingSlash}${window.location.search}${window.location.hash}`;
+      return `${withBase(`/${pathSegments.join("/")}${trailingSlash}`)}${window.location.search}${window.location.hash}`;
     }
 
     function openLangList() {

@@ -1,4 +1,5 @@
 import { SITE } from '../settings/site.settings';
+import { withBase } from './base';
 
 const cdnImageBaseUrl = SITE.cdn.imageBaseUrl.replace(/\/$/, '');
 const siteBaseUrl = SITE.url.replace(/\/$/, '');
@@ -8,7 +9,7 @@ export function isLocalAbsolutePath(url: string): boolean {
 }
 
 function withCdnBase(path: string): string {
-  if (!cdnImageBaseUrl) return path.startsWith('/') ? path : `/${path}`;
+  if (!cdnImageBaseUrl) return withBase(path.startsWith('/') ? path : `/${path}`);
   return cdnImageBaseUrl + (path.startsWith('/') ? '' : '/') + path;
 }
 
@@ -26,7 +27,7 @@ export function rewriteToCdnUrl(url: string): string {
 export function toAbsoluteImageUrl(val?: string): string | undefined {
   if (!val) return undefined;
   if (!isLocalAbsolutePath(val)) return val;
-  return `${cdnImageBaseUrl || siteBaseUrl}${val}`;
+  return cdnImageBaseUrl ? `${cdnImageBaseUrl}${val}` : `${siteBaseUrl}${withBase(val)}`;
 }
 
 export function resolveCdnPath(path?: string): string {
