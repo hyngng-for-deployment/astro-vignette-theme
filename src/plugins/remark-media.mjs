@@ -6,8 +6,15 @@ function getMimeType(src, mimeMap, fallback) {
   return mimeMap[ext] || fallback;
 }
 
+function applyBasePrefix(url, basePrefix) {
+  if (!basePrefix || !url.startsWith('/') || url.startsWith('//')) return url;
+  if (url === basePrefix || url.startsWith(`${basePrefix}/`)) return url;
+  return `${basePrefix}${url}`;
+}
+
 function createMediaDirective(name, className, mimeMap, fallback) {
-  return () => (tree) => {
+  return (options = {}) => (tree) => {
+    const basePrefix = options.basePrefix ?? '';
     visit(tree, 'leafDirective', (node) => {
       if (node.name !== name) return;
 
@@ -17,7 +24,7 @@ function createMediaDirective(name, className, mimeMap, fallback) {
         return;
       }
 
-      const url = resolveCdnPath(src);
+      const url = applyBasePrefix(resolveCdnPath(src), basePrefix);
       const mimeType = type || getMimeType(src, mimeMap, fallback);
 
       const data = node.data || (node.data = {});

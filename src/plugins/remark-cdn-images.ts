@@ -6,16 +6,27 @@ type MarkdownNode = {
   children?: MarkdownNode[];
 };
 
-function visitImages(node: MarkdownNode) {
-  if (node.type === 'image' && node.url && shouldRewriteCdnUrl(node.url)) {
-    node.url = rewriteToCdnUrl(node.url);
-  }
+type RemarkCdnImagesOptions = {
+  basePrefix?: string;
+};
 
-  node.children?.forEach(visitImages);
+function applyBasePrefix(url: string, basePrefix: string): string {
+  if (!basePrefix || !url.startsWith('/') || url.startsWith('//')) return url;
+  if (url === basePrefix || url.startsWith(`${basePrefix}/`)) return url;
+  return `${basePrefix}${url}`;
 }
 
-export function remarkCdnImages() {
+function visitImages(node: MarkdownNode, basePrefix: string) {
+  if (node.type === 'image' && node.url && shouldRewriteCdnUrl(node.url)) {
+    node.url = applyBasePrefix(rewriteToCdnUrl(node.url), basePrefix);
+  }
+
+  node.children?.forEach((child) => visitImages(child, basePrefix));
+}
+
+export function remarkCdnImages(options: RemarkCdnImagesOptions = {}) {
+  const basePrefix = options.basePrefix ?? '';
   return (tree: MarkdownNode) => {
-    visitImages(tree);
+    visitImages(tree, basePrefix);
   };
 }

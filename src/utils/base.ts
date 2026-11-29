@@ -1,4 +1,10 @@
-const rawBase = import.meta.env?.BASE_URL ?? '/';
+const envBase = typeof process !== 'undefined' ? process.env?.ASTRO_BASE : undefined;
+const viteBase = import.meta.env?.BASE_URL;
+const rawBase =
+  (viteBase && viteBase !== '/' ? viteBase : undefined) ||
+  envBase ||
+  viteBase ||
+  '/';
 
 export const BASE_PATH = rawBase === '/' ? '' : rawBase.replace(/\/$/, '');
 

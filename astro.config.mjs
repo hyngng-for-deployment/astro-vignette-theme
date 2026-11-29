@@ -206,10 +206,10 @@ export default defineConfig({
         markdownRemarkPlugins.directive,
         remarkDirectives,
         remarkYoutube,
-        remarkVideo,
-        remarkAudio,
+        [remarkVideo, { basePrefix }],
+        [remarkAudio, { basePrefix }],
         remarkMediaCaption,
-        remarkCdnImages,
+        [remarkCdnImages, { basePrefix }],
         markdownRemarkPlugins.math,
         conditionalMath,
         /** @type {any} */ (remarkDeflist)
