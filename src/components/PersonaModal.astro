@@ -1,7 +1,6 @@
 ---
-import { PERSONA_PREFIX } from '../settings/personas.settings';
 import { getPersonaPath } from '../utils/posts';
-import Avatars from './Avatars.astro';
+import Persona from './Persona.astro';
 
 interface PersonaItem {
   id: string;
@@ -50,13 +49,13 @@ const titleId = `${modalId}-title`;
         {personas.map((persona) => (
           <li class="persona-modal-item">
             <a href={getPersonaPath(persona.name, currentLocale)} class="persona-modal-link">
-              <Avatars src={persona.avatar} class="persona-modal-avatar" />
-              <span class="persona-modal-info">
-                <span class="persona-modal-name">{PERSONA_PREFIX}{persona.name}</span>
-                {persona.description && (
-                  <span class="persona-modal-desc">{persona.description}</span>
-                )}
-              </span>
+              <Persona
+                avatar={persona.avatar}
+                name={persona.name}
+                info={persona.description || ''}
+                clickable={false}
+                truncate
+              />
             </a>
           </li>
         ))}
@@ -255,9 +254,7 @@ const titleId = `${modalId}-title`;
   }
 
   .persona-modal-link {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+    display: block;
     padding: 0.6rem 0.75rem;
     border-radius: 12px;
     text-decoration: none;
@@ -269,36 +266,9 @@ const titleId = `${modalId}-title`;
     background-color: var(--color-bg-soft);
   }
 
-  .persona-modal-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .persona-modal-name {
-    font-size: var(--persona-name-size);
-    font-weight: 700;
-    color: var(--color-heading);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: color 0.15s ease;
-  }
-
-  .persona-modal-link:hover .persona-modal-name {
+  .persona-modal-link:hover :global(.persona-text span) {
     color: var(--color-accent);
-  }
-
-  .persona-modal-desc {
-    font-size: var(--persona-info-size);
-    font-weight: 400;
-    color: var(--color-muted);
-    line-height: 1.4;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    text-decoration: underline;
   }
 
   @media (max-width: 640px) {

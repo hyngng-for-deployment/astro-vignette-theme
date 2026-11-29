@@ -158,14 +158,6 @@ graph TD;
     C-->D;
 ```
 
-```mermaid
-gantt
-  title Theme Publishing Workflow
-  Drafting   :a, 2026-01-01, 3d
-  Review     :crit, b, after a, 2d
-  Deployment :active, c, after b, 1d
-```
-
 ## Images
 
 ### Default (with caption)
@@ -189,10 +181,9 @@ Praesent maximus aliquam sapien. Sed vel neque in dolor pulvinar auctor. Maecena
 
 ### Dark/Light mode & Shadow
 
-The image below will toggle dark/light mode based on theme preference.
-
 ![Light mode illustration](/assets/img/typography-mode-light.svg){: .img-light .border }
 ![Dark mode illustration](/assets/img/typography-mode-dark.svg){: .img-dark }
+*The image above will toggle dark/light mode based on theme preference.*
 
 ## Video
 
