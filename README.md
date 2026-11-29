@@ -8,6 +8,8 @@
   [![License][badge-license]][license]&nbsp;
   [![Astro][badge-astro]][astro]
 
+  **Live Demo:** [Vignette](https://hyngng-for-deployment.github.io/astro-vignette-theme/)
+
   ![Vignette](public/default-og.png)
 
 </div>
