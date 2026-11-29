@@ -1,4 +1,3 @@
-@import "./pretendard.css";
 @import "./themes/light.css";
 @import "./themes/dark.css";
 @import "./typography.css";
@@ -26,7 +25,8 @@ html.is-animating .transition-swup-fade {
 }
 
 :root {
-  --font-pretendard: 'Pretendard';
+  --font-family-base: var(--configured-font-family, Inter, system-ui, sans-serif);
+  --font-family-code: 'Reddit Mono', monospace;
   /* ── Typography ───────────────────────── */
   --font-size-base: 12px;
   --font-size-action: 22px;
@@ -36,8 +36,8 @@ html.is-animating .transition-swup-fade {
   --font-size-hero-title-mobile: 20px;
   --font-size-hero-description: 18px;
   --font-size-hero-description-mobile: 13px;
-  --font-family-base: var(--configured-font-family, var(--font-pretendard), Inter, system-ui, sans-serif);
-  --font-family-code: 'Reddit Mono', var(--font-pretendard), monospace;
+  --font-family-base: var(--configured-font-family, Inter, system-ui, sans-serif);
+  --font-family-code: 'Reddit Mono', monospace;
   --font-weight-hero-title: 700;
   --line-height-hero-title: 48px;
   --line-height-hero-title-mobile: 24px;

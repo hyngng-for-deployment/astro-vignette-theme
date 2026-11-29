@@ -20,7 +20,7 @@ import { listPostFiles } from '../utils/postFiles';
 
 export type LocaleCode = string;
 
-export const defaultLocale: LocaleCode = 'ko-KR';
+export const defaultLocale: LocaleCode = 'en-US';
 
 // Supported languages = default locale ∪ every valid `lang` found in posts.
 // Scanned once at module load (build/dev/config time) from the posts
@@ -78,7 +78,7 @@ export const SITE = {
   },
 
   fonts: {
-    baseStack: "var(--font-pretendard), Inter, system-ui, sans-serif",
+    baseStack: "Inter, system-ui, sans-serif",
   },
 
   // ── Localization ───────────────────────────────────────────────
@@ -87,7 +87,7 @@ export const SITE = {
 
   // ── OG Image ─────────
 
-  ogImage: '/default-og.webp',
+  ogImage: '/default-og.png',
 
   // ── Social ─────────────────────────────────────────────────
 
@@ -147,7 +147,7 @@ export const SITE = {
   // ── LLMS ─────────────────────────────────────────────────
 
   llms: {
-    locale: 'ko-KR',
+    locale: 'en-US',
   },
 
 } as const;

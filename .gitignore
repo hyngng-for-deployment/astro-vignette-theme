@@ -25,4 +25,4 @@ pnpm-debug.log*
 .idea/
 
 AGENTS.md
-/docs/
+.github/docs/

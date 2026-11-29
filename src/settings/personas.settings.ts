@@ -52,35 +52,25 @@ export type Persona = Omit<PersonaData, 'description'> & { name: PersonaId; desc
 export const PERSONA_PREFIX = '@';
 
 // ── Persona map ───────────────────────────────────────────
-// Reference in frontmatter by persona ID, e.g. 'blog'
+// Reference in frontmatter by persona ID, e.g. 'About the theme'
 
 export const PERSONAS = {
 
-  art: {
-    avatar: '/assets/img/avatar-art.svg',
+  'About the theme': {
+    avatar: '/assets/img/avatars/avatar-art.svg',
     social: {},
     description: {
-      'ko-KR': '그림과 그림에 대한 생각을 정리합니다.',
-      'en-US': 'Organizing artwork and thoughts about art.',
-      'ru-RU': 'Упорядочиваю рисунки и мысли о рисовании.',
-      'fr-FR': 'J\'organise mes dessins et mes réflexions sur le dessin.',
-      'es-ES': 'Organizo dibujos y reflexiones sobre el dibujo.',
-      'ja-JP': '絵と絵についての考えを整理しています。',
-      'zh-CN': '整理画作与关于画作的思考。',
+      'ko-KR': '이 테마에 대한 설명을 드립니다',
+      'en-US': "A Closer Look at the Theme"
     },
   },
 
-  blog: {
-    avatar: '/assets/img/avatar-blog.svg',
+  'Additional details': {
+    avatar: '/assets/img/avatars/avatar-blog.svg',
     social: {},
     description: {
-      'ko-KR': '블로그 관리 기록을 정리합니다.',
-      'en-US': 'Organizing blog management records.',
-      'ru-RU': 'Упорядочиваю записи об управлении блогом.',
-      'fr-FR': 'J\'organise les archives de gestion du blog.',
-      'es-ES': 'Organizo los registros de administración del blog.',
-      'ja-JP': 'ブログ運営の記録を整理しています。',
-      'zh-CN': '整理博客的管理记录。',
+      'ko-KR': '좀 더 자세한 설명을 드립니다',
+      'en-US': "Some Additional Notes"
     },
   },
 

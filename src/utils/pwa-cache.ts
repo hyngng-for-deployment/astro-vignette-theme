@@ -8,10 +8,13 @@
 // names) and astro-pwa.ts (activate cleanup), so both sides always agree on
 // the current stamp.
 
+import { SITE } from '../settings/site.settings';
+
 const stamp = Date.now().toString(36);
+const themeSlug = SITE.themeName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site';
 
 /** Root of every PWA cache name; the activate cleanup matches on this. */
-export const pwaCacheRoot = 'vignette-';
+export const pwaCacheRoot = `${themeSlug}-`;
 
 /** Build-time stamp identifying the current cache namespace. */
 export const pwaCacheStamp = stamp;

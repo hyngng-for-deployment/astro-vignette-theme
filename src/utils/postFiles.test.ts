@@ -54,11 +54,11 @@ Content`;
     expect(getFrontmatterPersona(raw)).toBe('art');
   });
 
-  it('falls back to blog when persona is omitted', () => {
+  it('returns undefined when persona is omitted', () => {
     const raw = `---
 title: Test
 ---
 Content`;
-    expect(getFrontmatterPersona(raw)).toBe('blog');
+    expect(getFrontmatterPersona(raw)).toBeUndefined();
   });
 });
