@@ -1,6 +1,6 @@
 <div align="center">
 
-  # Vignette
+  ![Vignette](public/default-og.png)
 
   An understated, typography-first Astro blog theme built for long-form reading, zero runtime CDN dependencies, and content-driven multilingual publishing.
 
@@ -9,8 +9,6 @@
   [![Astro][badge-astro]][astro]
 
   **Live Demo:** [Vignette](https://hyngng-for-deployment.github.io/astro-vignette-theme/)
-
-  ![Vignette](public/default-og.png)
 
 </div>
 
@@ -27,10 +25,6 @@
 - [Getting Started](docs/getting-started.md) — Requirements, installation, and CLI commands
 - [Configuration](docs/configuration.md) — Site settings, personas, localization, and styling
 - [Writing Content](docs/writing-content.md) — Post structure, frontmatter fields, and Markdown extensions
-
-## License
-
-[MIT](LICENSE)
 
 [badge-ci]: https://github.com/hyngng-for-deployment/astro-vignette-theme/actions/workflows/ci.yml/badge.svg
 [badge-license]: https://img.shields.io/badge/license-MIT-blue.svg
