@@ -4,23 +4,26 @@
 
 Edit `src/settings/site.settings.ts` to configure:
 
-- **Basic info**: `title`, `description`, `url`, `timezone`, `ogImage`, `postsPerPage`
-- **Default locale**: `defaultLocale` (currently `'en-US'`) and `llms.locale`
+- **Site identity**: `SITE.title`, `themeName`, `description`, `username`, `url`, `timezone`, and `ogImage`. Change `url` from `https://example.com` before publishing; it is used to create canonical URLs, sitemap entries, RSS links, and absolute social/image metadata.
+- **Posts and locales**: `postsPerPage`, the `defaultLocale` constant near the top of the file, and `SITE.llms.locale`. The default locale must have a matching `src/locales/{BCP-47}.ts` module. Additional post locales are discovered from frontmatter `lang` values.
 - **CDN**: `cdn.imageBaseUrl` (leave empty to serve images locally)
 - **Fonts**: `fonts.baseStack` (defaults to `Inter, system-ui, sans-serif`; code blocks use self-hosted `Reddit Mono` from `public/fonts/Reddit_Mono/`)
-- **Analytics & Comments**: `analytics` (GA4, GTM, GoatCounter, AdSense) and `giscus` — all disabled when empty and gated to production builds
+- **Analytics and comments**: `analytics` (GA4, GTM, GoatCounter, AdSense) and `giscus` — disabled when their IDs are empty and gated to production builds
 - **Webmaster verification**: `verification` (Google, Yandex, Baidu, Pinterest, Daum)
+- **Social links and preconnects**: `social` and `resourceHints`
 - **PWA**: `pwa.enabled` (Cache-First with build-stamped cache namespaces)
+
+Optional analytics, comments, verification, CDN, and PWA settings can remain empty or disabled for a basic site. Enabling analytics or comments adds a runtime connection to the corresponding external service.
 
 ## Personas
 
-Edit `src/settings/personas.settings.ts` to define personas (`PERSONAS`). Each persona has an `avatar`, `social` links, and localized `description` strings. Posts reference persona IDs in their frontmatter `personas` field.
+Edit `src/settings/personas.settings.ts` to define personas (`PERSONAS`). Each object key is the persona ID used in URLs and post frontmatter. Each persona has an `avatar`, `social` links, and localized `description` strings. When renaming or removing a persona, update or remove every post that references its ID; unknown IDs fail content validation during the build. Avatar paths should be root-relative (for example, `/assets/img/avatars/me.svg`) or full URLs.
 
 ## Localization
 
-Built-in UI translations live in `src/locales/` (`en-US.ts`, `ko-KR.ts`, `ja-JP.ts`, `zh-CN.ts`, `es-ES.ts`, `fr-FR.ts`, `ru-RU.ts`).
+Built-in UI translations live in `src/locales/` (`en-US.ts`, `ko-KR.ts`, `ja-JP.ts`, `zh-CN.ts`, `es-ES.ts`, `fr-FR.ts`, `ru-RU.ts`). The configured default locale must have a translation module or the app fails to initialize.
 
-To write in any language, set `lang` in the post frontmatter (e.g., `lang: en`, `lang: ko`, `lang: ja`). Supported locales and routes are derived automatically at build time. To customize or add UI strings for a locale, add a `{BCP-47}.ts` module in `src/locales/`.
+To publish a post in another language, set its `lang` to a valid BCP 47 tag (for example, `en-US`, `ko-KR`, or `zh-CN`). Supported locales and routes are derived from the default locale plus post frontmatter at build time. Add a matching `{BCP-47}.ts` module in `src/locales/` to translate the interface; without one, the post uses the default UI strings. Locale URL prefixes use the language code when unique and the full lower-case locale tag when multiple locales share a language; the default locale has no prefix.
 
 ## Styling
 

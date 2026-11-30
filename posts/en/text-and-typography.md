@@ -141,10 +141,6 @@ Inline math renders seamlessly alongside prose, such as $E = mc^2$.
 Block equations powered by [**KaTeX**](https://katex.org/):
 
 $$
-\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
-$$
-
-$$
 \frac{n!}{k!(n-k)!} = \binom{n}{k}
 $$
 
