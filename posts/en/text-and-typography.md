@@ -7,8 +7,8 @@ start_with_ads: false
 
 toc: true
 
-date: 2019-08-08 11:33:00 +0800
-last_modified_at: 2019-08-08 11:33:00 +0800
+date: 2026-11-30 11:43:00 +0900
+last_modified_at: 2026-11-30 11:43:00 +0900
 
 mermaid: true
 math: true

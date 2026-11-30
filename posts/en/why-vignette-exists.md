@@ -6,8 +6,8 @@ personas: [Additional details]
 
 toc: true
 
-date: 2026-11-29 12:00:00 +0900
-last_modified_at: 2026-11-29 12:00:00 +0900
+date: 2026-11-30 11:43:00 +0900
+last_modified_at: 2026-11-30 11:43:00 +0900
 
 lang: en
 ---
