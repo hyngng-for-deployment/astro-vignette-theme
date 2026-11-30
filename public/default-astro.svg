@@ -7,10 +7,10 @@
       <rect x="636" y="112.5" width="566" height="450" rx="16" ry="16" />
     </clipPath>
     <clipPath id="clip-left-half">
-      <rect x="636" y="112.5" width="266" height="450" />
+      <polygon points="636,112.5 1168,112.5 636,562.5" />
     </clipPath>
     <clipPath id="clip-right-half">
-      <rect x="902" y="112.5" width="300" height="450" />
+      <polygon points="1168,112.5 1202,112.5 1202,562.5 636,562.5" />
     </clipPath>
     <filter id="card-shadow" x="-15%" y="-15%" width="130%" height="130%">
       <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.18" />
