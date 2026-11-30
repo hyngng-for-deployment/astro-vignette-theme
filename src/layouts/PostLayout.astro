@@ -270,7 +270,6 @@ const breadcrumbJsonLdString = serializeJsonLd(breadcrumbJsonLd);
 
           modal.showModal();
           body.scrollTop = 0;
-          document.documentElement.classList.add('modal-open');
         },
         { signal }
       );
@@ -326,7 +325,6 @@ const breadcrumbJsonLdString = serializeJsonLd(breadcrumbJsonLd);
       modal.addEventListener(
         'close',
         () => {
-          document.documentElement.classList.remove('modal-open');
           body.scrollTop = 0;
           body.innerHTML = '';
           currentTargetId = '';

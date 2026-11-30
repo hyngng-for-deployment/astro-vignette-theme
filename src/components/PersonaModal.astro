@@ -83,7 +83,6 @@ const titleId = `${modalId}-title`;
       triggers.forEach((trigger) => {
         trigger.addEventListener('click', () => {
           dialog.showModal();
-          document.documentElement.classList.add('modal-open');
         }, { signal });
       });
 
@@ -92,10 +91,6 @@ const titleId = `${modalId}-title`;
           dialog.close();
         }, { signal });
       });
-
-      dialog.addEventListener('close', () => {
-        document.documentElement.classList.remove('modal-open');
-      }, { signal });
 
       dialog.addEventListener('click', (event) => {
         const rect = dialog.getBoundingClientRect();

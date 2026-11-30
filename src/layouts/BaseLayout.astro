@@ -85,6 +85,17 @@ const twitterSite = SITE.social.twitter
       // Shimmer placeholders in swup-swapped content need re-init per view.
       document.addEventListener('astro:page-load', initShimmer);
     </script>
+    <script>
+      // Dialogs are rendered inside the swup-swapped <main>. Close them while
+      // their owning page is still present so modal lifecycle cleanup runs
+      // before the content is replaced. Scroll locking is derived from the
+      // open dialog in CSS, so it cannot outlive the dialog itself.
+      document.addEventListener('swup:visit:start', () => {
+        document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((dialog) => {
+          dialog.close();
+        });
+      });
+    </script>
   </body>
 </html>
 
