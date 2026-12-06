@@ -35,7 +35,10 @@
   </g>
 
   <g>
-    <text x="98" y="344" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="400" letter-spacing="-1.2" fill="#141414">Vignette</text>
-    <text x="100" y="380" font-family="Georgia, 'Times New Roman', serif" font-size="18.5" font-weight="400" letter-spacing="0.15" fill="#6b6860">A minimal, typography-focused Astro blog theme</text>
+    <text x="88" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="400" letter-spacing="-1.5" fill="#141414">Vignette</text>
+    <text x="90" y="370" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" letter-spacing="0.1" fill="#6b6860">
+      <tspan x="90" dy="0">A minimal, typography-focused</tspan>
+      <tspan x="90" dy="38">Astro blog theme</tspan>
+    </text>
   </g>
 </svg>
