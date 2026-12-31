@@ -20,6 +20,8 @@ import { listPostFiles } from '../utils/postFiles';
 
 export type LocaleCode = string;
 
+export type CommentProvider = 'giscus';
+
 export const defaultLocale: LocaleCode = 'en-US';
 
 // Supported languages = default locale ∪ every valid `lang` found in posts.
@@ -115,19 +117,24 @@ export const SITE = {
     adsense: { client: '' as string, adSlot: '' as string },
   },
 
-  // ── Giscus ───────────────────────────────────────────────
+  // ── Comments ─────────────────────────────────────────────
 
-  giscus: {
-    // Set enabled to true and fill these in to enable comments. See https://giscus.app.
+  comment: {
+    // Set enabled to true to show comments on posts.
     enabled: false,
-    repo: '' as string,
-    repoId: '' as string,
-    category: '' as string,
-    categoryId: '' as string,
-    mapping: 'pathname',
-    strict: '0',
-    inputPosition: 'top',
-    reactionsEnabled: '1',
+    // Active comment provider. Currently supported: 'giscus'.
+    provider: 'giscus' as CommentProvider,
+    giscus: {
+      // Fill these in to use Giscus. See https://giscus.app.
+      repo: '' as string,
+      repoId: '' as string,
+      category: '' as string,
+      categoryId: '' as string,
+      mapping: 'pathname',
+      strict: '0',
+      inputPosition: 'top',
+      reactionsEnabled: '1',
+    },
   },
 
   // ── Resource Hints (preconnect) ──────────────────────────────
