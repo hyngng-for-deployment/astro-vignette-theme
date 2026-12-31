@@ -1,8 +1,12 @@
 ---
 import { SITE } from '../settings/site.settings';
 import GiscusComments from './comments/GiscusComments.astro';
+import UtterancesComments from './comments/UtterancesComments.astro';
+import DisqusComments from './comments/DisqusComments.astro';
 
 const { enabled, provider } = SITE.comment;
 ---
 
 {enabled && provider === 'giscus' && <GiscusComments />}
+{enabled && provider === 'utterances' && <UtterancesComments />}
+{enabled && provider === 'disqus' && <DisqusComments />}

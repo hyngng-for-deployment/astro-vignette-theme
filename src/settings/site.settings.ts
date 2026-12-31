@@ -20,7 +20,7 @@ import { listPostFiles } from '../utils/postFiles';
 
 export type LocaleCode = string;
 
-export type CommentProvider = 'giscus';
+export type CommentProvider = 'giscus' | 'utterances' | 'disqus';
 
 export const defaultLocale: LocaleCode = 'en-US';
 
@@ -122,7 +122,7 @@ export const SITE = {
   comment: {
     // Set enabled to true to show comments on posts.
     enabled: false,
-    // Active comment provider. Currently supported: 'giscus'.
+    // Active comment provider: 'giscus' | 'utterances' | 'disqus'.
     provider: 'giscus' as CommentProvider,
     giscus: {
       // Fill these in to use Giscus. See https://giscus.app.
@@ -134,6 +134,17 @@ export const SITE = {
       strict: '0',
       inputPosition: 'top',
       reactionsEnabled: '1',
+    },
+    utterances: {
+      // Fill in repo ('owner/repo') to use Utterances. See https://utteranc.es.
+      repo: '' as string,
+      issueTerm: 'pathname',
+      label: '',
+      theme: 'github-light',
+    },
+    disqus: {
+      // Fill in shortname to use Disqus. See https://disqus.com.
+      shortname: '' as string,
     },
   },
 
