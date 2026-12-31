@@ -8,7 +8,7 @@ Edit `src/settings/site.settings.ts` to configure:
 - **Posts and locales**: `postsPerPage`, the `defaultLocale` constant near the top of the file, and `SITE.llms.locale`. The default locale must have a matching `src/locales/{BCP-47}.ts` module. Additional post locales are discovered from frontmatter `lang` values.
 - **CDN**: `cdn.imageBaseUrl` (leave empty to serve images locally)
 - **Fonts**: `fonts.baseStack` (defaults to `Inter, system-ui, sans-serif`; code blocks use self-hosted `Reddit Mono` from `public/fonts/Reddit_Mono/`)
-- **Analytics and comments**: `analytics` (GA4, GTM, GoatCounter, AdSense) and `giscus` — disabled when their IDs are empty and gated to production builds
+- **Analytics and comments**: `analytics` (GA4, GTM, GoatCounter, AdSense) and `giscus` — disabled when their IDs are empty and gated to production builds; Giscus comments additionally require `giscus.enabled: true`
 - **Webmaster verification**: `verification` (Google, Yandex, Baidu, Pinterest, Daum)
 - **Social links and preconnects**: `social` and `resourceHints`
 - **PWA**: `pwa.enabled` (Cache-First with build-stamped cache namespaces)

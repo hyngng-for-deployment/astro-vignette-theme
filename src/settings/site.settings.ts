@@ -118,7 +118,8 @@ export const SITE = {
   // ── Giscus ───────────────────────────────────────────────
 
   giscus: {
-    // Fill these in to enable comments. See https://giscus.app.
+    // Set enabled to true and fill these in to enable comments. See https://giscus.app.
+    enabled: false,
     repo: '' as string,
     repoId: '' as string,
     category: '' as string,

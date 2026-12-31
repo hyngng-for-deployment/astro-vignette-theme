@@ -2,7 +2,7 @@
 import { SITE, getLocaleEntry } from '../settings/site.settings';
 import { defaultLocale } from '../locales';
 
-const giscusEnabled = Boolean(SITE.giscus.repo && SITE.giscus.repoId);
+const giscusEnabled = Boolean(SITE.giscus.enabled && SITE.giscus.repo && SITE.giscus.repoId);
 if (!giscusEnabled) return;
 
 const currentLocale = Astro.currentLocale || defaultLocale;
